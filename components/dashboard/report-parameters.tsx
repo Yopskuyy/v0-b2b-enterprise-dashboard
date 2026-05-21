@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Select,
@@ -9,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { 
   FileText, 
@@ -18,20 +17,40 @@ import {
   MapPin, 
   Truck,
   CheckCircle2,
-  Download,
-  Loader2
+  Loader2,
+  Check
 } from 'lucide-react'
 
 const complianceItems = [
-  { id: 'data-integrity', label: 'Data Integrity Verified', required: true },
-  { id: 'scope-1', label: 'Scope 1 Emissions Calculated', required: true },
-  { id: 'scope-2', label: 'Scope 2 Emissions Calculated', required: true },
-  { id: 'gps-mapping', label: 'GPS Coordinate Mapping Included', required: true },
-  { id: 'fuel-records', label: 'Fuel Consumption Records Attached', required: true },
-  { id: 'vehicle-registry', label: 'Vehicle Registry Updated', required: true },
+  { id: 'data-integrity', label: 'Data Integrity Verified via SHA-256', delay: 0 },
+  { id: 'scope-1', label: 'Scope 1 Emissions Calculated', delay: 200 },
+  { id: 'gps-mapping', label: 'GPS Coordinate Mapping Included', delay: 400 },
 ]
 
-export function ReportParameters() {
+function AnimatedCheckmark({ delay }: { delay: number }) {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), delay)
+    return () => clearTimeout(timer)
+  }, [delay])
+
+  return (
+    <div className={`relative flex h-5 w-5 items-center justify-center transition-all duration-500 ${isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'}`}>
+      <div className="absolute inset-0 rounded-full bg-emerald-500" />
+      <Check className="relative h-3 w-3 text-white" strokeWidth={3} />
+      {isVisible && (
+        <div className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" style={{ animationDuration: '1.5s', animationIterationCount: '1' }} />
+      )}
+    </div>
+  )
+}
+
+interface ReportParametersProps {
+  onExportSuccess?: () => void
+}
+
+export function ReportParameters({ onExportSuccess }: ReportParametersProps) {
   const [period, setPeriod] = useState('may-2026')
   const [pitArea, setPitArea] = useState('pit-a')
   const [fleet, setFleet] = useState('all')
@@ -40,7 +59,10 @@ export function ReportParameters() {
 
   const handleExportPdf = () => {
     setIsExportingPdf(true)
-    setTimeout(() => setIsExportingPdf(false), 2000)
+    setTimeout(() => {
+      setIsExportingPdf(false)
+      onExportSuccess?.()
+    }, 2500)
   }
 
   const handleExportJson = () => {
@@ -92,9 +114,9 @@ export function ReportParameters() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="border-slate-200 bg-white">
-                <SelectItem value="pit-a" className="text-slate-800">Pit Area A - North Sector</SelectItem>
-                <SelectItem value="pit-b" className="text-slate-800">Pit Area B - South Sector</SelectItem>
-                <SelectItem value="pit-c" className="text-slate-800">Pit Area C - East Sector</SelectItem>
+                <SelectItem value="pit-a" className="text-slate-800">Site A - North Sector</SelectItem>
+                <SelectItem value="pit-b" className="text-slate-800">Site B - South Sector</SelectItem>
+                <SelectItem value="pit-c" className="text-slate-800">Site C - East Sector</SelectItem>
                 <SelectItem value="all-pits" className="text-slate-800">All Mining Areas</SelectItem>
               </SelectContent>
             </Select>
@@ -111,7 +133,7 @@ export function ReportParameters() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="border-slate-200 bg-white">
-                <SelectItem value="all" className="text-slate-800">All Vehicles (47 units)</SelectItem>
+                <SelectItem value="all" className="text-slate-800">All Heavy Machinery (47 units)</SelectItem>
                 <SelectItem value="dump-trucks" className="text-slate-800">Dump Trucks (23 units)</SelectItem>
                 <SelectItem value="haulers" className="text-slate-800">Haulers (12 units)</SelectItem>
                 <SelectItem value="excavators" className="text-slate-800">Excavators (8 units)</SelectItem>
@@ -122,17 +144,14 @@ export function ReportParameters() {
         </CardContent>
       </Card>
 
-      {/* Compliance Checklist Card */}
+      {/* Compliance Validation Checklist Card */}
       <Card className="border-slate-200 bg-white shadow-sm">
         <CardHeader className="pb-4">
           <CardTitle className="flex items-center gap-2 text-lg font-semibold text-slate-800">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>
-            <div>
-              <span>Compliance Checklist</span>
-              <span className="ml-2 text-xs font-normal text-slate-500">(Perpres 110/2025)</span>
-            </div>
+            Compliance Validation Checklist
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -140,46 +159,44 @@ export function ReportParameters() {
             {complianceItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 rounded-lg border border-emerald-100 bg-emerald-50/50 px-3 py-2.5"
+                className="flex items-center gap-3 rounded-lg border border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-emerald-50/30 px-4 py-3 transition-all hover:shadow-sm"
               >
-                <Checkbox
-                  id={item.id}
-                  checked={true}
-                  className="border-emerald-300 data-[state=checked]:border-emerald-500 data-[state=checked]:bg-emerald-500"
-                />
-                <label
-                  htmlFor={item.id}
-                  className="flex-1 text-sm font-medium text-slate-700"
-                >
+                <AnimatedCheckmark delay={item.delay} />
+                <span className="flex-1 text-sm font-medium text-slate-700">
                   {item.label}
-                </label>
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                </span>
               </div>
             ))}
           </div>
-          <div className="mt-4 flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2">
-            <span className="text-sm font-medium text-emerald-700">All Requirements Met</span>
-            <span className="text-xs text-emerald-600">6/6 Verified</span>
+          <div className="mt-4 flex items-center justify-between rounded-lg bg-emerald-50 px-4 py-2.5 ring-1 ring-emerald-100">
+            <span className="text-sm font-semibold text-emerald-700">All Requirements Validated</span>
+            <span className="flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-medium text-white">
+              <Check className="h-3 w-3" />
+              3/3
+            </span>
           </div>
         </CardContent>
       </Card>
 
-      {/* Export Actions */}
+      {/* Interactive Export Actions */}
       <div className="flex flex-col gap-3">
         <Button
           onClick={handleExportPdf}
           disabled={isExportingPdf}
-          className="h-12 w-full bg-blue-900 text-white hover:bg-blue-800 disabled:opacity-70"
+          className="h-14 w-full bg-blue-900 text-base font-semibold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-800 hover:shadow-xl hover:shadow-blue-900/30 disabled:opacity-80"
         >
           {isExportingPdf ? (
             <>
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Generating PDF...
+              <span className="flex flex-col items-start">
+                <span>Compiling Report...</span>
+                <span className="text-xs font-normal text-blue-200">Applying cryptographic signature</span>
+              </span>
             </>
           ) : (
             <>
               <FileText className="mr-2 h-5 w-5" />
-              Export Official PDF Report
+              Generate & Export Official PDF
             </>
           )}
         </Button>
@@ -187,7 +204,7 @@ export function ReportParameters() {
           onClick={handleExportJson}
           disabled={isExportingJson}
           variant="outline"
-          className="h-12 w-full border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-70"
+          className="h-12 w-full border-slate-300 bg-white text-slate-700 transition-all hover:bg-slate-50 hover:border-slate-400 disabled:opacity-70"
         >
           {isExportingJson ? (
             <>

@@ -1,3 +1,6 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import { Sidebar } from '@/components/dashboard/sidebar'
 import { ReportParameters } from '@/components/dashboard/report-parameters'
 import { DocumentPreview } from '@/components/dashboard/document-preview'
@@ -6,10 +9,54 @@ import {
   Shield, 
   CheckCircle2,
   Clock,
-  Building2
+  Building2,
+  X
 } from 'lucide-react'
 
+function ToastNotification({ 
+  show, 
+  onClose 
+}: { 
+  show: boolean
+  onClose: () => void 
+}) {
+  useEffect(() => {
+    if (show) {
+      const timer = setTimeout(onClose, 5000)
+      return () => clearTimeout(timer)
+    }
+  }, [show, onClose])
+
+  if (!show) return null
+
+  return (
+    <div className="fixed bottom-6 left-72 z-50 animate-in slide-in-from-bottom-4 fade-in duration-300">
+      <div className="flex items-center gap-3 rounded-lg border border-emerald-200 bg-white px-4 py-3 shadow-lg">
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
+          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-slate-800">SRUK Report Successfully Generated</p>
+          <p className="text-xs text-slate-500">Cryptographically signed and ready for download</p>
+        </div>
+        <button 
+          onClick={onClose}
+          className="ml-4 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function SRUKExportPage() {
+  const [showToast, setShowToast] = useState(false)
+
+  const handleExportSuccess = () => {
+    setShowToast(true)
+  }
+
   return (
     <div className="flex min-h-screen">
       <Sidebar />
@@ -26,10 +73,10 @@ export default function SRUKExportPage() {
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold text-slate-900">
-                    Emission Audit Trail
+                    SRUK Regulatory Compliance & Export
                   </h1>
                   <p className="mt-0.5 text-sm text-slate-500">
-                    Cryptographically secured logs for regulatory compliance
+                    Generate compliant carbon emission reports for regulatory submission
                   </p>
                 </div>
               </div>
@@ -84,7 +131,7 @@ export default function SRUKExportPage() {
         <div className="grid h-[calc(100vh-180px)] grid-cols-[400px_1fr] gap-6 p-6">
           {/* Left Column - Export Controls */}
           <div className="overflow-y-auto pr-2">
-            <ReportParameters />
+            <ReportParameters onExportSuccess={handleExportSuccess} />
           </div>
 
           {/* Right Column - Document Preview */}
@@ -93,6 +140,12 @@ export default function SRUKExportPage() {
           </div>
         </div>
       </main>
+
+      {/* Toast Notification */}
+      <ToastNotification 
+        show={showToast} 
+        onClose={() => setShowToast(false)} 
+      />
     </div>
   )
 }
