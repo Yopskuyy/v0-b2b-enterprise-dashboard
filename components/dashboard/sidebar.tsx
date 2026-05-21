@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
   LayoutDashboard,
@@ -10,13 +12,15 @@ import {
 } from "lucide-react"
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Overview", active: true },
-  { icon: BrainCircuit, label: "Federated AI", active: false },
-  { icon: ClipboardList, label: "Audit Trail", active: false },
-  { icon: FileOutput, label: "SRUK Export", active: false },
+  { icon: LayoutDashboard, label: "Overview", href: "/" },
+  { icon: BrainCircuit, label: "Federated AI", href: "/federated-ai" },
+  { icon: ClipboardList, label: "Audit Trail", href: "/audit-trail" },
+  { icon: FileOutput, label: "SRUK Export", href: "/sruk-export" },
 ]
 
 export function DashboardSidebar() {
+  const pathname = usePathname()
+
   return (
     <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-border bg-sidebar">
       {/* Logo */}
@@ -34,20 +38,24 @@ export function DashboardSidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 px-3 py-4">
-        {navItems.map((item) => (
-          <button
-            key={item.label}
-            className={cn(
-              "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-              item.active
-                ? "bg-sidebar-accent text-primary"
-                : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            )}
-          >
-            <item.icon className="size-5" />
-            {item.label}
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = pathname === item.href
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={cn(
+                "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-sidebar-accent text-primary"
+                  : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              )}
+            >
+              <item.icon className="size-5" />
+              {item.label}
+            </Link>
+          )
+        })}
       </nav>
 
       {/* Footer */}
