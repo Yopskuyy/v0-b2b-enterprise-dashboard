@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Sidebar } from '@/components/dashboard/sidebar'
+import { DashboardSidebar } from '@/components/dashboard/sidebar'
 import { ReportParameters } from '@/components/dashboard/report-parameters'
 import { DocumentPreview } from '@/components/dashboard/document-preview'
 import { 
@@ -59,7 +59,7 @@ export default function SRUKExportPage() {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
+      <DashboardSidebar />
 
       {/* Main Content - Light Mode Override */}
       <main className="ml-64 flex-1 bg-slate-50">
