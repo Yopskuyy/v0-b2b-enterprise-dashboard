@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { DashboardSidebar } from '@/components/dashboard/sidebar'
+import { DashboardLayout } from '@/components/dashboard/dashboard-layout'
 import { ReportParameters } from '@/components/dashboard/report-parameters'
 import { DocumentPreview } from '@/components/dashboard/document-preview'
 import { 
@@ -58,11 +58,9 @@ export default function SRUKExportPage() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      <DashboardSidebar />
-
+    <DashboardLayout>
       {/* Main Content - Light Mode Override */}
-      <main className="ml-64 flex-1 bg-slate-50">
+      <main className="flex-1 bg-slate-50">
         {/* Header */}
         <header className="border-b border-slate-200 bg-white px-8 py-6">
           <div className="flex items-start justify-between">
@@ -146,6 +144,6 @@ export default function SRUKExportPage() {
         show={showToast} 
         onClose={() => setShowToast(false)} 
       />
-    </div>
+    </DashboardLayout>
   )
 }
