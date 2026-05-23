@@ -25,6 +25,7 @@ const navItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/" },
   { icon: BrainCircuit, label: "Federated AI", href: "/federated-ai" },
   { icon: ClipboardList, label: "Audit Trail", href: "/audit-trail" },
+  { icon: Leaf, label: "Emission Forecasting", href: "/forecast" },
   { icon: FileOutput, label: "SRUK Export", href: "/sruk-export" },
 ]
 
@@ -58,7 +59,7 @@ export function DashboardSidebar() {
               )}
             >
               <span className="whitespace-nowrap text-lg font-semibold text-sidebar-foreground">
-                CarbonScope
+                CarbonLedger AI
               </span>
               <p className="whitespace-nowrap text-xs text-muted-foreground">
                 Mining Enterprise

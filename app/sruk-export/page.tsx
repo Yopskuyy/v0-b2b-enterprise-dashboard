@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout'
 import { ReportParameters } from '@/components/dashboard/report-parameters'
 import { DocumentPreview } from '@/components/dashboard/document-preview'
+import { DigitalSignatureBanner } from '@/components/dashboard/digital-signature-banner'
 import { 
   FileOutput, 
   Shield, 
@@ -133,8 +134,11 @@ export default function SRUKExportPage() {
           </div>
 
           {/* Right Column - Document Preview */}
-          <div className="overflow-hidden">
-            <DocumentPreview />
+          <div className="flex flex-col gap-4 overflow-hidden">
+            <div className="flex-1 overflow-auto">
+              <DocumentPreview />
+            </div>
+            <DigitalSignatureBanner />
           </div>
         </div>
       </main>

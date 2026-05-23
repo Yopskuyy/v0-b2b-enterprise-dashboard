@@ -3,6 +3,7 @@ import { DashboardHeader } from "@/components/dashboard/header"
 import { NetworkVisualization } from "@/components/dashboard/network-visualization"
 import { AccuracyChart } from "@/components/dashboard/accuracy-chart"
 import { NodesTable } from "@/components/dashboard/nodes-table"
+import { TrainingRoundHistory } from "@/components/dashboard/training-round-history"
 import { Badge } from "@/components/ui/badge"
 import { Activity, Zap, Shield } from "lucide-react"
 
@@ -78,6 +79,9 @@ export default function FederatedAIPage() {
           <AccuracyChart />
           <NodesTable />
         </div>
+
+        {/* Training Round History */}
+        <TrainingRoundHistory />
       </main>
     </DashboardLayout>
   )

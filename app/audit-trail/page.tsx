@@ -9,6 +9,13 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
   Search,
   ShieldCheck,
   Lock,
@@ -20,6 +27,7 @@ import {
 export default function AuditTrailPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
+  const [pitArea, setPitArea] = useState("all")
   const [isVerifying, setIsVerifying] = useState(false)
   const [verificationStatus, setVerificationStatus] = useState<
     "idle" | "verifying" | "success" | "error"
@@ -81,6 +89,19 @@ export default function AuditTrailPage() {
                 className="h-10 bg-secondary/50 pl-10 border-border focus-visible:border-primary font-mono"
               />
             </div>
+
+            {/* Pit Area Select */}
+            <Select value={pitArea} onValueChange={setPitArea}>
+              <SelectTrigger className="w-48 h-10 bg-secondary/50 border-border focus-visible:border-primary">
+                <SelectValue placeholder="Select pit area" />
+              </SelectTrigger>
+              <SelectContent className="bg-secondary border-border">
+                <SelectItem value="all">All Mining Areas</SelectItem>
+                <SelectItem value="site-a">Site A - North Sector</SelectItem>
+                <SelectItem value="site-b">Site B - South Sector</SelectItem>
+                <SelectItem value="west-block">West Block</SelectItem>
+              </SelectContent>
+            </Select>
 
             {/* Filter badges */}
             <div className="flex items-center gap-2">
