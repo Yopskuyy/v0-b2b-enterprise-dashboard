@@ -14,10 +14,10 @@ import {
 } from "recharts"
 
 const accuracyData = [
-  { round: "R1", accuracy: 60, target: 85 },
-  { round: "R2", accuracy: 68, target: 85 },
-  { round: "R3", accuracy: 74, target: 85 },
-  { round: "R4", accuracy: 85, target: 85 },
+  { round: "R1", global: 60, dt01: 58, dt02: 62, dt03: 59, target: 85 },
+  { round: "R2", global: 68, dt01: 65, dt02: 70, dt03: 67, target: 85 },
+  { round: "R3", global: 74, dt01: 72, dt02: 76, dt03: 74, target: 85 },
+  { round: "R4", global: 85, dt01: 83, dt02: 87, dt03: 85, target: 85 },
 ]
 
 export function AccuracyChart() {
@@ -28,10 +28,22 @@ export function AccuracyChart() {
           <CardTitle className="text-lg font-semibold text-card-foreground">
             Global Model Accuracy
           </CardTitle>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-primary" />
-              <span className="text-xs text-muted-foreground">Accuracy</span>
+              <span className="text-xs text-muted-foreground">Global Model</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-0.5 w-3 border-t-2 border-dashed border-accent/60" />
+              <span className="text-xs text-muted-foreground">DT-01</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-0.5 w-3 border-t-2 border-dashed border-cyan-500/60" />
+              <span className="text-xs text-muted-foreground">DT-02</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-0.5 w-3 border-t-2 border-dashed border-blue-500/60" />
+              <span className="text-xs text-muted-foreground">DT-03</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="size-2 rounded-full bg-muted-foreground/50" />
@@ -91,18 +103,10 @@ export function AccuracyChart() {
                 strokeWidth={1}
                 dot={false}
               />
-              {/* Accuracy area */}
-              <Area
-                type="monotone"
-                dataKey="accuracy"
-                stroke="oklch(0.65 0.2 250)"
-                strokeWidth={3}
-                fill="url(#accuracyGradient)"
-              />
-              {/* Accuracy line with dots */}
+              {/* Global Model line with dots */}
               <Line
                 type="monotone"
-                dataKey="accuracy"
+                dataKey="global"
                 stroke="oklch(0.65 0.2 250)"
                 strokeWidth={3}
                 dot={{
@@ -117,6 +121,33 @@ export function AccuracyChart() {
                   strokeWidth: 2,
                   r: 8,
                 }}
+              />
+              {/* DT-01 dashed line */}
+              <Line
+                type="monotone"
+                dataKey="dt01"
+                stroke="oklch(0.75 0.2 145)"
+                strokeWidth={2}
+                strokeDasharray="5 5"
+                dot={false}
+              />
+              {/* DT-02 dashed line */}
+              <Line
+                type="monotone"
+                dataKey="dt02"
+                stroke="rgb(34 211 238)"
+                strokeWidth={2}
+                strokeDasharray="5 5"
+                dot={false}
+              />
+              {/* DT-03 dashed line */}
+              <Line
+                type="monotone"
+                dataKey="dt03"
+                stroke="rgb(59 130 246)"
+                strokeWidth={2}
+                strokeDasharray="5 5"
+                dot={false}
               />
             </AreaChart>
           </ResponsiveContainer>

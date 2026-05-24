@@ -3,6 +3,8 @@ import { DashboardHeader } from "@/components/dashboard/header"
 import { MetricCard } from "@/components/dashboard/metric-card"
 import { SankeyPlaceholder } from "@/components/dashboard/sankey-placeholder"
 import { MapPlaceholder } from "@/components/dashboard/map-placeholder"
+import { EmissionHistoryChart } from "@/components/dashboard/emission-history-chart"
+import { LSTMForecastWidget } from "@/components/dashboard/lstm-forecast-widget"
 
 export default function DashboardPage() {
   return (
@@ -51,6 +53,12 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-[40%_1fr]">
           <SankeyPlaceholder />
           <MapPlaceholder />
+        </div>
+
+        {/* Bottom Row - Analytics and Forecast */}
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <EmissionHistoryChart />
+          <LSTMForecastWidget />
         </div>
       </main>
     </DashboardLayout>
